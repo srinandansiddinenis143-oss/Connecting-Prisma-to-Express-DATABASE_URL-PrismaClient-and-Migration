@@ -1,0 +1,18 @@
+// Prisma schema: the single source of truth for the database structure.
+// After changing a model, run: npx prisma migrate dev --name <change>
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Thread {
+  id        Int      @id @default(autoincrement())
+  title     String
+  body      String   @default("")
+  createdAt DateTime @default(now())
+}
